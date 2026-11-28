@@ -28,8 +28,7 @@ public class UserEntity {
 
     public UserEntity() { }
 
-    public UserEntity(Long id, String name, String email, int age) {
-        this.id = id;
+    public UserEntity(String name, String email, int age) {
         this.name = name;
         this.email = email;
         this.age = age;
