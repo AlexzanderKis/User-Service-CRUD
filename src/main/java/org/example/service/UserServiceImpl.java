@@ -1,16 +1,17 @@
-package org.example;
+package org.example.service;
 
+import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
 import org.example.dao.UserDAO;
 import org.example.entity.UserEntity;
 import org.example.exception.UserNotFoundException;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.util.List;
 
 public class UserServiceImpl implements UserService{
 
-    private static final Logger log = LoggerFactory.getLogger(UserServiceImpl.class);
+    private static final Logger log = LogManager.getLogger(UserServiceImpl.class);
+//    private static final Logger log = LoggerFactory.getLogger(UserServiceImpl.class);
     private final UserDAO userDAO;
 
     public UserServiceImpl(UserDAO userDAO) {
