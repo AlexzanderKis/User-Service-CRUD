@@ -8,13 +8,25 @@
     </Appenders>
 
     <Loggers>
-        <Logger name="org.hibernate.SQL" level="debug"/>
-        <Logger name="org.hibernate.type.descriptor.sql.BasicBinder" level="trace"/>
+        <Logger name="org.hibernate" level="warn"/> <!--весь Hibernate на WARN-->
+
+<!--        печатает каждый SQL-->
+<!--        <Logger name="org.hibernate.SQL" level="debug"/> -->
+        <Logger name="org.hibernate.SQL" level="warn"/>
+
+        <!-- мосты на SLF4J -->
+        <Logger name="org.hibernate.orm.jdbc.bind" level="trace"/> <!--печатает параметры-->
+        <Logger name="org.jboss.logging" level="warn"/>
+
+<!--        <Logger name="org.example" level="info"/>-->
         <Logger name="org.example" level="debug"/>
 
-        <Root level="info">
+<!--        <Root level="info">-->
+<!--        <Root level="debug">-->
+        <Root level="warn">
             <AppenderRef ref="Console"/>
         </Root>
+
     </Loggers>
 
 </Configuration>
