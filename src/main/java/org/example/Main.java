@@ -8,7 +8,7 @@ import org.example.util.HibernateUtil;
 
 // для запуска через докер -> docker run --name postgres-userDB -e POSTGRES_USER=postgres123 -e POSTGRES_PASSWORD=postgres123 -e POSTGRES_DB=userDB -p 5432:5432 -d postgres
 // создать пользователя postgres123 -> docker exec -it postgres-userDB psql -U postgres -d userDB -c "CREATE USER postgres123 WITH PASSWORD 'postgres123' SUPERUSER;"
-// удалить -> docker rm -f postgres-userDB
+// удалить бд -> docker rm -f postgres-userDB
 // сохранить данные перед удалением -> docker exec postgres-userDB pg_dump -U postgres userDB > userDB_backup.sql
 public class Main {
 
