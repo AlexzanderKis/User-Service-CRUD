@@ -10,7 +10,11 @@ public class DAOException extends RuntimeException {
         System.out.println("DAOException: "+message);
     }
 
-    public DAOException(String s, String s2, String s3){
-        System.out.printf("DAOException: "+s+s2+s3);
+    public DAOException(String message, Throwable cause) {
+        System.out.println("DAOException: "+ message + cause);
+    }
+
+    public DAOException(String str, String id, String name, Throwable cause){
+        System.out.printf("DAOException: " + str + id + name + cause);
     }
 }
