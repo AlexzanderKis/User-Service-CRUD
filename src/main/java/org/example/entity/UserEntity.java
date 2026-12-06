@@ -81,15 +81,28 @@ public class UserEntity {
                 """,getId(),getName(),getAge(),getEmail(),getCreatedAt());
     }
 
+//    @Override
+//    public boolean equals(Object obj) {
+//        if (this == obj) return true;
+//        if (!(obj instanceof UserEntity userEntity)) return false;
+//        return Objects.equals(id, userEntity.id);
+//    }
+//
+//    @Override
+//    public int hashCode() {
+//        return Objects.hashCode(id);
+//    }
+
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (!(obj instanceof UserEntity userEntity)) return false;
-        return Objects.equals(id, userEntity.id);
+        if (obj == null || getClass() != obj.getClass()) return false;
+
+        UserEntity userEntity = (UserEntity) obj;
+        return getId().equals(userEntity.getId());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(id);
+        return getId().hashCode();
     }
 }
