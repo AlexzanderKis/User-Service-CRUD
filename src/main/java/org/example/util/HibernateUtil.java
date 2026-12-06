@@ -34,7 +34,7 @@ public class HibernateUtil {
                     .buildMetadata() // скан и сбор метаданных маппинга, проверяет консистентность (типы, связи) и создаёт внутреннее описание, что к чему маппить
                     .buildSessionFactory(); // создаёт SessionFactory. Здесь Hibernate инициализирует connection pool, подключается к БД для hbm2ddl
 
-        } catch (Exception e) {
+        } catch (Exception e) { // если на любом шаге ошибка (неверный пароль, нет БД, constraint) -> исключение
             System.out.println("SessionFactory init error: "+e.getMessage());
             throw new ExceptionInInitializerError(e);
         }
