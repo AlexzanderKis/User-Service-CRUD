@@ -5,6 +5,7 @@ import org.apache.logging.log4j.LogManager;
 import org.example.entity.UserEntity;
 import org.example.exception.*;
 import org.example.util.HibernateUtil;
+import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
@@ -22,15 +23,15 @@ public class UserDAOImpl implements UserDAO {
         Transaction transactional = null;
 
         try (Session session = HibernateUtil.getSessionFactory().openSession()){
-            transactional = session.beginTransaction();
-            session.persist(userEntity); // SQL insert
+            transactional = session.beginTransaction(); // BEGIN в PostgreSQL
+            session.persist(userEntity); // SQL insert и смена состояния объекта (New -> Managed)
             transactional.commit(); // транзакция идёт в бд
 
             log.debug("юзер сохранён с ID -> {}", userEntity.getId());
 
-            return userEntity;
+            return userEntity; // тут объект переходит в состояние Detached
 
-        } catch (DAOException e) {
+        } catch (Exception e) {
 
             if (transactional != null){
                 transactional.rollback(); }
@@ -38,8 +39,8 @@ public class UserDAOImpl implements UserDAO {
             log.error("ОШИБКА не получилось сохранить юзера -> {}",e.getMessage(),e);
 
             throw new DAOException("""
-                    ОШИБКА при сохранении юзера: %s, %s
-                    """, userEntity.getName(), userEntity.getEmail());
+                    ОШИБКА при сохранении юзера:
+                    """, e);
         }
     }
 
@@ -50,7 +51,7 @@ public class UserDAOImpl implements UserDAO {
 
             return Optional.ofNullable(userEntity);
 
-        }catch (UserNotFoundException e){
+        }catch (Exception e){
 
             log.error("Юзер не найден по ID id={} -> {}", id, e.getMessage(), e);
 
@@ -64,13 +65,13 @@ public class UserDAOImpl implements UserDAO {
             return session.createNativeQuery("SELECT * FROM users u ORDER BY u.id",UserEntity.class).getResultList(); // создание запроса
 //            return session.createQuery("FROM UserEntity u ORDER BY u.id",UserEntity.class).list(); // создание запроса
 
-        } catch (DAOException e) {
+        } catch (Exception e) {
 
             log.error("Не получилось загрузить юзера -> {}", e.getMessage(), e);
 
             throw new DAOException("""
                     ОШИБКА при загрузке списка юзеров
-                    """);
+                    """, e);
         }
     }
 
@@ -90,11 +91,13 @@ public class UserDAOImpl implements UserDAO {
         } catch (UserNotFoundException e) {
             throw new UserNotFoundException(userEntity.getId());
 
-        } catch (DAOException e) {
+        } catch (Exception e) {
+            if (transaction != null) { transaction.rollback(); }
+
             throw new DAOException("""
                     ОШИБКА при изменении юзера %s %s
-                    не изменён
-                    """, userEntity.getId().toString(), userEntity.getName());
+                    не изменён:
+                    """, userEntity.getId().toString(), userEntity.getName(), e);
         }
     }
 
@@ -120,18 +123,18 @@ public class UserDAOImpl implements UserDAO {
 
         } catch (UserNotFoundException e) {
 
-            log.error("Юзер не найден по ID id={} -> {}", id, e.getMessage(), e);
+//            log.error("Юзер не найден по ID id={} -> {}", id, e.getMessage(), e);
 
             throw new UserNotFoundException(id);
 
-        } catch (DAOException e){
+        } catch (Exception e){
             if (transaction != null){
                 transaction.rollback();
             }
 
             log.error("Не удалось удалить юзера по ID id={} {}", id, e.getMessage(), e);
 
-            throw new DAOException("Ошибка при удалении юзера: "+id);
+            throw new DAOException("Ошибка при удалении юзера: "+id,e);
         }
     }
 }
