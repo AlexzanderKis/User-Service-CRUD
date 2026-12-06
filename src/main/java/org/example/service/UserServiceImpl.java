@@ -21,15 +21,19 @@ public class UserServiceImpl implements UserService{
     // lazy validator
     private void validate(String name, String email, Integer age){
         if (name == null || name.isBlank()){
-            throw new IllegalArgumentException("name must not be blank");
+            throw new IllegalArgumentException("Имя не должно быть пустое");
         }
 
-        if (email == null || !email.contains("@")){
-            throw new IllegalArgumentException("email must be with -> @");
+        if (email != null && !email.contains("@")){
+            throw new IllegalArgumentException("email должен быть с знаком -> @");
         }
 
         if (age != null && age < 0){
-            throw new IllegalArgumentException("age mustn't be negative");
+            throw new IllegalArgumentException("Возраст < 0 не принят");
+        }
+
+        if (age == null){
+            throw new IllegalArgumentException("Возраст не должен быть пустым");
         }
     }
 
