@@ -7,6 +7,6 @@ public class UserNotFoundException extends RuntimeException {
     }
 
     public UserNotFoundException(Long id) {
-        System.out.println("USER NOT FOUND BY ID: "+id);
+        System.out.println("?USER_NOT_FOUND? -> userID: "+id);
     }
 }
