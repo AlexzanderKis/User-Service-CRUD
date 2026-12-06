@@ -73,12 +73,11 @@ public class UserEntity {
     @Override
     public String toString() {
         return String.format("""
-                User info
-                ID: %d
-                name: %s
-                age: %s
-                email: %s
-                created at: %s
+                User ID %d инфо:
+                Имя: %s
+                Возраст: %s
+                Email: %s
+                Время создания: %s
                 """,getId(),getName(),getAge(),getEmail(),getCreatedAt());
     }
 
