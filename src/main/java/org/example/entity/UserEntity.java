@@ -93,16 +93,28 @@ public class UserEntity {
 //        return Objects.hashCode(id);
 //    }
 
+//    @Override
+//    public boolean equals(Object obj) {
+//        if (obj == null || getClass() != obj.getClass()) return false;
+//
+//        UserEntity userEntity = (UserEntity) obj;
+//        return getId().equals(userEntity.getId());
+//    }
+//
+//    @Override
+//    public int hashCode() {
+//        return getId().hashCode();
+//    }
+
     @Override
     public boolean equals(Object obj) {
-        if (obj == null || getClass() != obj.getClass()) return false;
-
-        UserEntity userEntity = (UserEntity) obj;
-        return getId().equals(userEntity.getId());
+        if (this == obj) return true;
+        if (!(obj instanceof UserEntity userEntity)) return false;
+        return id != null && id.equals(userEntity.id);
     }
 
     @Override
     public int hashCode() {
-        return getId().hashCode();
+        return getClass().hashCode();
     }
 }
